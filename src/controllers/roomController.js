@@ -1,0 +1,10 @@
+import Room from '../models/Room.js';
+import Setting from '../models/Setting.js';
+import AppError from '../utils/AppError.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import { success } from '../utils/apiResponse.js';
+import { requireFields, positiveNumber } from '../utils/validation.js';
+export const listRooms = asyncHandler(async (_req, res) => success(res, 'Rooms retrieved', { rooms: await Room.find().sort({ roomNumber: 1 }) }));
+export const createRoom = asyncHandler(async (req, res) => { requireFields(req.body, ['roomNumber', 'consoleType']); const setting = await Setting.findOne({ key: 'cafe' }); const rate = req.body.hourlyRate ?? setting?.defaultHourlyRate ?? 30; positiveNumber(rate, 'hourlyRate'); const room = await Room.create({ roomNumber: req.body.roomNumber, consoleType: req.body.consoleType, hourlyRate: rate }); return success(res, 'Room created', { room }, 201); });
+export const updateRoom = asyncHandler(async (req, res) => { const allowed = ['roomNumber', 'consoleType', 'hourlyRate']; const changes = Object.fromEntries(Object.entries(req.body).filter(([key]) => allowed.includes(key))); if (changes.hourlyRate !== undefined) positiveNumber(changes.hourlyRate, 'hourlyRate'); const room = await Room.findByIdAndUpdate(req.params.id, changes, { new: true, runValidators: true }); if (!room) throw new AppError('Room not found', 404); return success(res, 'Room updated', { room }); });
+export const deleteRoom = asyncHandler(async (req, res) => { const room = await Room.findById(req.params.id); if (!room) throw new AppError('Room not found', 404); if (room.status === 'active') throw new AppError('An active room cannot be deleted', 409); await room.deleteOne(); return success(res, 'Room deleted'); });

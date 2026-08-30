@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { listRooms, createRoom, updateRoom, deleteRoom } from '../controllers/roomController.js'; import { protect, authorize } from '../middleware/auth.js';
+const router = Router(); router.use(protect); router.get('/', listRooms); router.post('/', authorize('admin'), createRoom); router.patch('/:id', authorize('admin'), updateRoom); router.delete('/:id', authorize('admin'), deleteRoom); export default router;
