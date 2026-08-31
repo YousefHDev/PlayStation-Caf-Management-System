@@ -1,12 +1,4 @@
-I apologize, but the text **"123456987AA"** does not appear to be a valid URL or a link. 
 
-Did you maybe mean to provide the live demo URL? (For example: `https://your-project.vercel.app/`)
-
-**If you can provide the correct link, I will add it for you.** 
-
-However, if you meant for "123456987AA" to be a password or placeholder URL, I have added it as a placeholder button in the README below. You can copy and paste this, and then just replace the link with your actual URL:
-
-```markdown
 <div align="center">
 
 # 🎮 PlayStation Café Management System
