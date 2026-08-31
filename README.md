@@ -1,4 +1,3 @@
-
 <div align="center">
 
 # 🎮 PlayStation Café Management System
@@ -9,7 +8,7 @@ A full-stack management system built for PlayStation cafés. It features secure 
 
 <br>
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Click_Here-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://123456987AA)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Click_Here-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://play-station-caf-management-system-beryl.vercel.app/)
 
 <br>
 
@@ -32,7 +31,7 @@ A full-stack management system built for PlayStation cafés. It features secure 
 
 Experience the application without installing anything locally:
 
-### **[Click here to view the live application](https://123456987AA)**
+### **[Click here to view the live application](https://play-station-caf-management-system-beryl.vercel.app/)**
 
 ---
 
@@ -206,3 +205,5 @@ Distributed under the MIT License. See `LICENSE` for more information.
   Made with ❤️ and 🎮
 </div>
 ```
+
+
